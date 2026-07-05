@@ -1,0 +1,34 @@
+# Arduino / PlatformIO build outputs
+.pio/
+.pioenvs/
+.piolibdeps/
+build/
+bin/
+*.elf
+*.hex
+*.bin
+*.o
+*.a
+*.d
+
+# Local config & editor settings
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Python virtual environment and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# PDF build artifacts (if regenerated locally)
+docs/*.log
+docs/*.aux
+docs/*.out

@@ -1,0 +1,61 @@
+name: CI Build Verification
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    name: Verify Code and Assets
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+        cache: 'pip'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Verify directory layout
+      run: |
+        python -c "
+        import os
+        dirs = ['firmware', 'firmware/include', 'firmware/src',
+                'docs', 'dashboard', 'wokwi', 'screenshots', 'demo', 'assets']
+        missing = [d for d in dirs if not os.path.isdir(d)]
+        if missing:
+            print('Missing directories:', missing)
+            exit(1)
+        print('All required directories present.')
+        "
+
+    - name: Verify key deliverable files exist
+      run: |
+        python -c "
+        import os, sys
+        files = [
+            'README.md', 'LICENSE',
+            'docs/Report.pdf',
+            'wokwi/diagram.json',
+            'wokwi/wokwi-project.txt',
+            'firmware/SmartWaterSoftener.ino',
+            'firmware/include/config.h',
+            'dashboard/Blynk_Setup.md',
+            'dashboard/Virtual_Pins.md',
+        ]
+        missing = [f for f in files if not os.path.isfile(f)]
+        if missing:
+            print('Missing deliverable files:', missing)
+            sys.exit(1)
+        print('All key deliverable files present.')
+        "

@@ -1,0 +1,6 @@
+https://wokwi.com/projects/468613067225197569
+
+Project Title: Ecowell Smart Water Softener IoT Controller MVP
+Author: Vaishnavi Pillalamarri
+Platform: ESP32 DevKit v4, Blynk IoT, Wokwi Simulator
+Date: July 2026
